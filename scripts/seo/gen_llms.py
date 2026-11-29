@@ -52,7 +52,7 @@ lines += ['', '## State calculators', '',
  '## Optional', '',
  f'- [Sitemap]({SITE}/sitemap.xml): every public page',
  f'- [Privacy policy]({SITE}/privacy.html)',
- f'- [Terms of use]({SITE}/terms.html)', '']
+ f'- [Terms of use]({SITE}/terms.html)', f'- [About]({SITE}/about.html)', f'- [Contact]({SITE}/contact.html)', '']
 out = os.path.join(ROOT, 'llms.txt')
 open(out, 'w', encoding='utf8').write('\n'.join(lines))
 print(f'llms.txt: {len(all_calcs)} calculators, {len(hubs)} hubs, {sum(1 for l in lines if l.startswith("- ["))} links')

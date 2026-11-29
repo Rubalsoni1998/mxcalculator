@@ -188,7 +188,7 @@ def footer_html(up, label):
     <div class="container">
       <p>{esc(label)}</p>
       <p><a class="footer-home" href="{up}index.html">&larr; All calculators</a></p>
-      <p class="footer-legal">Estimates for general information only, not professional or tax advice. <a href="{up}privacy.html">Privacy</a> &middot; <a href="{up}terms.html">Terms</a></p>
+      <p class="footer-legal">Estimates for general information only, not professional or tax advice. <a href="{up}privacy.html">Privacy</a> &middot; <a href="{up}terms.html">Terms</a> &middot; <a href="{up}about.html">About</a> &middot; <a href="{up}contact.html">Contact</a></p>
     </div>
   </footer>
 </body>

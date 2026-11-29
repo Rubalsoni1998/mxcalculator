@@ -73,7 +73,7 @@ if 'id="guides"' not in h:
 # 3) sitemap
 urls = [('', '2026-11-23')]
 urls += [(f'calculators/{os.path.basename(f)}', '2026-11-22') for f in sorted(glob.glob(f'{ROOT}/calculators/*.html'))]
-urls += [('privacy.html', '2026-11-18'), ('terms.html', '2026-11-18')]
+urls += [('about.html', '2026-11-29'), ('contact.html', '2026-11-29'), ('privacy.html', '2026-11-29'), ('terms.html', '2026-11-18')]
 urls += [(f'topics/{os.path.basename(f)}', '2026-11-23') for f in sorted(glob.glob(f'{ROOT}/topics/*.html'))]
 hubs = ['states/sales-tax-by-state.html', 'states/property-tax-by-state.html']
 urls += [(u, '2026-11-23') for u in hubs]
