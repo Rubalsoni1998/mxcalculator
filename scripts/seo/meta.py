@@ -1,6 +1,20 @@
 # New <title> phrase (brand suffix " | Mx Calculator" is added by the tool) and meta description per calculator.
 # Titles are written for US search intent and kept near 60 characters in total; descriptions 120-160.
 META = {
+ 'random-name-picker': ("Random Name Picker: Spin the Wheel to Pick a Winner", "Free random name picker and spin the wheel. Paste names, pick one or many winners fairly, remove winners after each draw. Great for giveaways and classes."),
+ 'derivative-calculator': ("Derivative Calculator with Steps & Tangent Line", "Free derivative calculator: find 1st to 4th derivatives, the slope at a point and the tangent line. Handles product, quotient and chain rules, with graph."),
+ 'crypto-profit-calculator': ("Crypto Profit Calculator 2026 (After-Tax Gains)", "Calculate crypto profit or loss with fees and estimate 2026 federal tax on Bitcoin and other coins. Short vs long-term rates and break-even price."),
+ 'algebra-calculator': ("Algebra Calculator: Solve, Factor & Expand", "Free algebra calculator: solve linear, quadratic and polynomial equations with steps, factor or expand expressions, and graph the roots and solutions."),
+ 'baby-gender-predictor': ("Baby Gender Predictor: Boy or Girl? (Just for Fun)", "Fun baby gender predictor using the Mayan method and old wives tales. Get a boy or girl guess, plus the real odds and accurate ways to find out."),
+ 'sports-betting-odds-calculator': ("Sports Betting Odds & Parlay Calculator (2026)", "Convert American, decimal and fractional odds, find implied probability, parlay payout, and sportsbook vig. Free odds calculator with 2026 gambling tax rules."),
+ 'solar-panel-savings-calculator': ("Solar Panel Savings Calculator 2026 (Payback)", "Estimate solar panel savings, payback and 25-year returns with 2026 prices: $2.57 per watt, ~18.3 cents per kWh, and no federal credit for purchases."),
+ 'graphing-calculator': ("Graphing Calculator: Plot Functions Online", "Free online graphing calculator. Plot up to 3 functions at once, find intercepts and extreme values, zoom the window and read coordinates. Works on phones."),
+ 'integral-calculator': ("Integral Calculator: Antiderivative & Area", "Free integral calculator for definite and indefinite integrals. Uses u-substitution and integration by parts, shows the area under the curve and a graph."),
+ 'baby-growth-percentile-calculator': ("Baby Growth Percentile Calculator (WHO Chart)", "Find your baby weight and length percentile with the WHO growth standards for boys and girls from birth to 24 months. Free, with pounds, ounces and inches."),
+ 'keto-calculator': ("Keto Calculator: Daily Macros & Calories", "Free keto calculator for daily calories, net carbs, protein and fat in grams. Uses Mifflin-St Jeor and lean mass for weight loss, maintenance or muscle gain."),
+ 'student-loan-forgiveness-calculator': ("Student Loan Forgiveness Calculator (RAP 2026)", "Estimate your RAP student loan payment, years to payoff and forgiven balance under 2026 rules. Compare with the standard plan and PSLF. Free calculator."),
+ 'child-support-calculator': ("Child Support Calculator 2026 (Estimate by Income)", "Estimate monthly child support with income shares or the Texas percentage guidelines. Add child care, insurance and parenting time. Free 2026 estimator."),
+ 'w4-withholding-calculator': ("W-4 Withholding Calculator 2026 (Paycheck Tax)", "Estimate federal income tax withheld per paycheck from your 2026 Form W-4. Uses IRS Pub 15-T tables, includes FICA, take-home pay and refund or owed."),
  'age-calculator': ('Age Calculator: Years, Months & Days', 'Find your exact age in years, months and days from your date of birth, plus how many days until your next birthday. Free and private.'),
  'amortization-calculator': ('Amortization Schedule Calculator', 'See a payment-by-payment amortization schedule with principal, interest and remaining balance, and test how extra payments shorten your loan.'),
  'army-body-fat-calculator': ('Army Body Fat Calculator (Tape Test)', 'Use the US Army tape test (neck, waist, hips) to estimate body fat and check whether you meet the standard for your age and sex.'),
