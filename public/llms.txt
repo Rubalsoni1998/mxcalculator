@@ -145,3 +145,5 @@ Rates, tax brackets and limits are US figures and are labeled with their tax yea
 - [Sitemap](https://mxcalculator.com/sitemap.xml): every public page
 - [Privacy policy](https://mxcalculator.com/privacy.html)
 - [Terms of use](https://mxcalculator.com/terms.html)
+- [About](https://mxcalculator.com/about.html)
+- [Contact](https://mxcalculator.com/contact.html)

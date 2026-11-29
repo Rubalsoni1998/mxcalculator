@@ -6,7 +6,7 @@
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
   Content-Security-Policy: frame-ancestors 'self'
-  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
   Strict-Transport-Security: max-age=31536000; includeSubDomains
 # JS file names contain a content hash (build-dist.mjs), so they can be cached for a year.
 /assets/js/*
@@ -35,3 +35,7 @@
 # (the site has its own first-party analytics; the beacon cost 10 KiB + an extra request chain).
 /*.html
   Cache-Control: public, max-age=0, must-revalidate, no-transform
+# AdSense ads.txt (after approval, put your publisher line in public/ads.txt)
+/ads.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=3600
