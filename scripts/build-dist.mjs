@@ -81,7 +81,8 @@ for (const file of walk(DIST).filter((f) => f.endsWith('.html'))) {
   html = html.replace(GTAG, (_, gid) => {
     stats.gtag++;
     return `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${gid}');` +
-      `addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(function(){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=${gid}';document.head.appendChild(s)},{timeout:2000})})</script>`;
+      `(function(){var g=0;function L(){if(g)return;g=1;var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=${gid}';document.head.appendChild(s)}` +
+      `['pointerdown','keydown','scroll','touchstart'].forEach(function(e){addEventListener(e,L,{once:true,passive:true})});addEventListener('load',function(){setTimeout(L,10000)})})()</script>`;
   });
 
   // 2c. first-party tracking script on counted pages

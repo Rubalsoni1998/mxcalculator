@@ -4,12 +4,19 @@
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: frame-ancestors 'self'
+  Cross-Origin-Opener-Policy: same-origin
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
 # JS file names contain a content hash (build-dist.mjs), so they can be cached for a year.
 /assets/js/*
   Cache-Control: public, max-age=31536000, immutable
 /assets/css/*
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
 /assets/vendor/*
+  Cache-Control: public, max-age=31536000, immutable
+# Fingerprint-free but versioned: change the file name (logo.webp -> logo-2.webp) when you replace it.
+/assets/static/*
   Cache-Control: public, max-age=31536000, immutable
 /assets/img/*
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
@@ -24,3 +31,7 @@
 /llms.txt
   Content-Type: text/plain; charset=utf-8
   Cache-Control: public, max-age=3600
+# Pages: Cloudflare's default revalidation, plus no-transform so Cloudflare does not auto-inject its Web Analytics beacon
+# (the site has its own first-party analytics; the beacon cost 10 KiB + an extra request chain).
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate, no-transform

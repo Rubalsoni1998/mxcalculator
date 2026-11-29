@@ -190,7 +190,9 @@ async function handle(request, env, ctx) {
   // Home page: with html_handling = "none" the assets store does not serve index.html for "/".
   if (p === '/') {
     const a = await env.ASSETS.fetch(new Request(new URL('/index.html', url.origin).toString(), request));
-    return a;
+    const r = new Response(a.body, a);
+    r.headers.set('Cache-Control', 'public, max-age=0, must-revalidate, no-transform');
+    return r;
   }
 
   if (p === '/sitemap.xml') {

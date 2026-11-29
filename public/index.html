@@ -25,6 +25,7 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mxcalculator.com/#org","name":"Mx Calculator","url":"https://mxcalculator.com/","logo":{"@type":"ImageObject","url":"https://mxcalculator.com/assets/img/favicon-512.png","width":512,"height":512},"image":"https://mxcalculator.com/assets/img/og-image.png"},{"@type":"WebSite","@id":"https://mxcalculator.com/#website","inLanguage":"en-US","name":"Mx Calculator","url":"https://mxcalculator.com/","publisher":{"@id":"https://mxcalculator.com/#org"},"potentialAction":{"@type":"SearchAction","target":"https://mxcalculator.com/?q={search_term_string}","query-input":"required name=search_term_string"}}]}</script>
 
 
+    <link rel="preload" as="image" href="assets/static/logo.webp" type="image/webp">
     <link rel="stylesheet" href="assets/css/home.css">
   <link rel="stylesheet" href="assets/css/responsive.css">
   <meta property="og:image" content="https://mxcalculator.com/assets/img/og-image.png">
@@ -48,7 +49,7 @@
     <header>
         <div class="header-inner">
             <a href="index.html" class="logo" aria-label="Mx Calculator home">
-                <img src="assets/img/logo.png" alt="Mx Calculator logo" class="logo-img" width="59" height="48">
+                <img src="assets/static/logo.webp" alt="Mx Calculator logo" class="logo-img" width="59" height="48" decoding="async" fetchpriority="high">
                 <span class="logo-name"><strong>Mx Calculator</strong><small>Calculate Everything</small></span>
             </a>
             <nav>
@@ -68,7 +69,7 @@
         </div>
     </header>
 
-    <div class="container">
+    <main class="container" id="main">
 
         <!-- TOP SECTION: Calculator Left, Search/Hero Right -->
         <div class="top-split-layout">
@@ -337,7 +338,7 @@
                 </article>
             </div>
         </div>
-    </div>
+    </main>
 
     <!-- Modal Overlay -->
     <div id="modalOverlay" class="modal-overlay" onclick="toggleModal()">
