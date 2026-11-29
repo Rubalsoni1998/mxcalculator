@@ -85,6 +85,9 @@ for (const file of walk(DIST).filter((f) => f.endsWith('.html'))) {
       `['pointerdown','keydown','scroll','touchstart'].forEach(function(e){addEventListener(e,L,{once:true,passive:true})});addEventListener('load',function(){setTimeout(L,10000)})})()</script>`;
   });
 
+  // 2b2. AdSense account meta tag (site verification) on every page
+  if (!html.includes('google-adsense-account')) html = html.replace(/<head>/i, '<head>\n  <meta name="google-adsense-account" content="ca-pub-7197546530882267">');
+
   // 2c. first-party tracking script on counted pages
   if (COUNTED.test(r) && !html.includes('/assets/js/mx-core.')) {
     html = html.replace(/<\/head>/i, '<script defer src="/assets/js/mx-core.js"></script></head>');
