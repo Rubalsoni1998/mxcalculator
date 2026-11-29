@@ -32,6 +32,11 @@ const TO_CM = { in: 2.54, cm: 1, mm: 0.1, m: 100, yd: 91.44 };
 function calculate() {
   const unit = $('unit').value;
   const dp = parseInt($('dp').value, 10);
+  // Optional fraction of an inch (e.g. 5/8) for inches and feet-and-inches input
+  const hasFrac = unit === 'in' || unit === 'ftin';
+  if ($('fracWrap')) $('fracWrap').style.display = hasFrac ? '' : 'none';
+  const fr = hasFrac ? (parseFloat($('frac').value) || 0) : 0;
+  const frTxt = fr ? ' ' + $('frac').options[$('frac').selectedIndex].text : '';
   $('singleWrap').style.display = unit === 'ftin' ? 'none' : '';
   $('ftinWrap').style.display = unit === 'ftin' ? '' : 'none';
   const warn = $('warnBox'); warn.style.display = 'none';
@@ -39,13 +44,13 @@ function calculate() {
   if (unit === 'ftin') {
     const ft = parseFloat($('feet').value), inch = parseFloat($('inches').value);
     if (!(ft >= 0) && !(inch >= 0)) { showResults(false); return; }
-    const t = ((ft || 0) * 12 + (inch || 0));
+    const t = ((ft || 0) * 12 + (inch || 0) + fr);
     if (t < 0) { showResults(false); return; }
-    cm = t * 2.54; label = (ft || 0) + ' ft ' + (inch || 0) + ' in';
+    cm = t * 2.54; label = (ft || 0) + ' ft ' + (inch || 0) + frTxt + ' in';
   } else {
     const raw = $('value').value.trim(), v = parseFloat(raw);
     if (raw === '' || !isFinite(v) || v < 0) { showResults(false); return; }
-    cm = v * TO_CM[unit]; label = v + ' ' + unit;
+    cm = (v + fr) * TO_CM[unit]; label = v + frTxt + ' ' + unit;
   }
   const inches = cm / 2.54;
   let wf = Math.floor(inches / 12 + 1e-12), wi = Math.max(0, inches - wf * 12);
