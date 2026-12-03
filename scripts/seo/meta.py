@@ -1,6 +1,15 @@
 # New <title> phrase (brand suffix " | Mx Calculator" is added by the tool) and meta description per calculator.
 # Titles are written for US search intent and kept near 60 characters in total; descriptions 120-160.
 META = {
+ 'percent-off-calculator': ("Percent Off Calculator: Sale Price & Original Price", "Find the price after X percent off, the original price before a discount, or the percent off between two prices. Free calculator with formulas."),
+ 'student-loan-calculator': ("Student Loan Calculator: Payment & Payoff Time", "Calculate your student loan payment, total interest and payoff date. See how extra payments save time and money. Uses 2026-27 federal rates. Free."),
+ 'debt-payoff-calculator': ("Debt Payoff Calculator: Snowball vs Avalanche", "Plan your debt-free date with the snowball or avalanche method. Enter balances, APRs and payments to see payoff order, total interest and interest saved."),
+ 'down-payment-calculator': ("Down Payment Calculator: How Much to Put Down", "Find your down payment, loan amount, monthly payment, PMI and cash needed at closing. Compare 5, 10, 15 and 20 percent down on any home price."),
+ 'discount-calculator': ("Discount Calculator: Sale Price & Percent Off", "Find the sale price, savings and final cost with tax for any percent off. Stack coupons, or find the discount percentage from two prices. Free, with formula."),
+ 'credit-card-payoff-calculator': ("Credit Card Payoff Calculator: Months & Interest", "Find how long to pay off your credit card, or the monthly payment needed to be debt-free by a date. See total interest and savings from paying extra."),
+ 'savings-calculator': ("Savings Calculator: Savings Growth with Interest", "Calculate how your savings grow with monthly deposits and compound interest. See final balance, interest earned, APY, taxes and inflation-adjusted value."),
+ '401k-calculator': ("401(k) Calculator 2026: Retirement Balance with Match", "Project your 401(k) balance at retirement with employer match, raises and returns. Uses 2026 IRS limits ($24,500) and shows results in today's dollars."),
+ 'simple-interest-calculator': ("Simple Interest Calculator (Formula & Examples)", "Calculate simple interest and total balance with I = P \u00d7 r \u00d7 t. Enter principal, rate and time in years, months or days. Free, with formula and examples."),
  'random-name-picker': ("Random Name Picker: Spin the Wheel to Pick a Winner", "Free random name picker and spin the wheel. Paste names, pick one or many winners fairly, remove winners after each draw. Great for giveaways and classes."),
  'derivative-calculator': ("Derivative Calculator with Steps & Tangent Line", "Free derivative calculator: find 1st to 4th derivatives, the slope at a point and the tangent line. Handles product, quotient and chain rules, with graph."),
  'crypto-profit-calculator': ("Crypto Profit Calculator 2026 (After-Tax Gains)", "Calculate crypto profit or loss with fees and estimate 2026 federal tax on Bitcoin and other coins. Short vs long-term rates and break-even price."),

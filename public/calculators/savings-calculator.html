@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta name="google-adsense-account" content="ca-pub-7197546530882267">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YP02WGF13D"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YP02WGF13D');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Savings Calculator: Savings Growth with Interest</title>
+  <meta name="description" content="Calculate how your savings grow with monthly deposits and compound interest. See final balance, interest earned, APY, taxes and inflation-adjusted value.">
+  <link rel="canonical" href="https://mxcalculator.com/calculators/savings-calculator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mx Calculator">
+  <meta property="og:title" content="Savings Calculator: Savings Growth with Interest">
+  <meta property="og:description" content="Calculate how your savings grow with monthly deposits and compound interest. See final balance, interest earned, APY, taxes and inflation-adjusted value.">
+  <meta property="og:url" content="https://mxcalculator.com/calculators/savings-calculator.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Savings Calculator: Savings Growth with Interest">
+  <meta name="twitter:description" content="Calculate how your savings grow with monthly deposits and compound interest. See final balance, interest earned, APY, taxes and inflation-adjusted value.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","dateModified":"2026-11-27","publisher":{"@type":"Organization","name":"Mx Calculator","url":"https://mxcalculator.com/"},"name":"Savings Calculator","description":"Calculate how your savings grow with monthly deposits and compound interest. See final balance, interest earned, APY, taxes and inflation-adjusted value.","url":"https://mxcalculator.com/calculators/savings-calculator.html","inLanguage":"en-US","isPartOf":{"@type":"WebSite","name":"Mx Calculator","url":"https://mxcalculator.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mx Calculator","item":"https://mxcalculator.com/"},{"@type":"ListItem","position":2,"name":"Savings Calculator","item":"https://mxcalculator.com/calculators/savings-calculator.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is savings account interest calculated?","acceptedAnswer":{"@type":"Answer","text":"Each period the bank multiplies your balance by the periodic rate and adds the result. With daily compounding, interest is added every day and then earns interest itself."}},{"@type":"Question","name":"How much will $200 a month grow to?","acceptedAnswer":{"@type":"Answer","text":"At 4.5 percent compounded daily with a $5,000 start, $200 a month grows to about $38,094 after 10 years. Enter your own numbers above for a precise result."}},{"@type":"Question","name":"What is the difference between APR and APY?","acceptedAnswer":{"@type":"Answer","text":"APR is the stated rate without compounding. APY includes compounding and shows what you actually earn in a year. Use APY to compare accounts."}},{"@type":"Question","name":"Is savings account interest taxable?","acceptedAnswer":{"@type":"Answer","text":"Yes. Interest is taxed as ordinary income at the federal level and often at the state level. Banks report interest of $10 or more on Form 1099-INT."}},{"@type":"Question","name":"Is my savings account insured?","acceptedAnswer":{"@type":"Answer","text":"Deposits at FDIC-insured banks and NCUA-insured credit unions are protected up to $250,000 per depositor, per institution, per ownership category."}},{"@type":"Question","name":"Does a higher compounding frequency matter?","acceptedAnswer":{"@type":"Answer","text":"Only slightly. Daily compounding earns a little more than monthly, but the interest rate and time matter far more."}}]}]}</script>
+  <meta property="og:image" content="https://mxcalculator.com/assets/img/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mx Calculator logo">
+  <meta name="twitter:image" content="https://mxcalculator.com/assets/img/og-image.png">
+  <meta name="twitter:image:alt" content="Mx Calculator logo">
+  <meta name="theme-color" content="#009999">
+  <link rel="icon" href="../favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/img/favicon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/pages/savings-calculator.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+  <script defer src="../assets/js/chart-lazy.js"></script>
+  <script defer src="../assets/js/enhance.js"></script>
+  <script defer src="../assets/js/pages/savings-calculator.js"></script>
+  <script defer src="../assets/js/responsive.js"></script>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <a href="../index.html" class="back-link" aria-label="Back to all calculators"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg><span class="back-text">All calculators</span></a>
+        <div class="logo-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+        </div>
+        <div>
+          <h1>Savings Calculator</h1>
+          <p>See how your savings grow with deposits and interest</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <div class="info-banner">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line></svg>
+      <p>Enter a starting deposit, monthly deposit, interest rate and time to see your savings balance, interest earned and APY.</p>
+    </div>
+
+    <div class="main-grid">
+      <!-- Form Card -->
+      <div class="card animate-slide-up">
+        <div class="card-header">
+          <div class="card-title">
+            <div class="card-title-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            </div>
+            Savings Details
+          </div>
+        </div>
+        <div class="card-content">
+          <div class="form-grid-2"><div class="form-group"><label class="form-label" for="initial">Initial Deposit<span class="help-icon tooltip" data-tooltip="The amount in your savings account today."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path></svg></span></label><div class="input-wrapper input-icon-wrapper"><span class="input-icon">$</span><input type="number" id="initial" class="has-icon" value="5000" min="0" step="100" inputmode="decimal"></div></div><div class="form-group"><label class="form-label" for="monthly">Monthly Deposit<span class="help-icon tooltip" data-tooltip="The amount you add every month."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path></svg></span></label><div class="input-wrapper input-icon-wrapper"><span class="input-icon">$</span><input type="number" id="monthly" class="has-icon" value="200" min="0" step="25" inputmode="decimal"></div></div></div><div class="form-grid-2"><div class="form-group"><label class="form-label" for="rate">Annual Interest Rate (%)<span class="help-icon tooltip" data-tooltip="The stated annual rate (APR) your account pays."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path></svg></span></label><input type="number" id="rate" value="4.5" min="0" max="100" step="0.01" inputmode="decimal"></div><div class="form-group"><label class="form-label" for="years">Years to Save<span class="help-icon tooltip" data-tooltip="How long you plan to keep saving."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path></svg></span></label><input type="number" id="years" value="10" min="0" max="80" step="0.5" inputmode="decimal"></div></div><div class="form-grid-2"><div class="form-group"><label class="form-label" for="freq">Compounding<span class="help-icon tooltip" data-tooltip="How often interest is added. Most high-yield savings accounts compound daily."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path></svg></span></label><select id="freq"><option value="365" selected>Daily</option><option value="12">Monthly</option><option value="4">Quarterly</option><option value="1">Annually</option></select></div><div class="form-group"><label class="form-label" for="timing">Deposit Timing<span class="help-icon tooltip" data-tooltip="Deposits made at the start of the month earn one extra month of interest."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path></svg></span></label><select id="timing"><option value="end" selected>End of month</option><option value="begin">Start of month</option></select></div></div><div class="form-grid-2"><div class="form-group"><label class="form-label" for="tax">Tax on Interest (%)<span class="help-icon tooltip" data-tooltip="Your marginal tax rate on interest. Savings interest is taxed as ordinary income. Leave 0 for a tax-free or tax-deferred account."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path></svg></span></label><input type="number" id="tax" value="0" min="0" max="60" step="1" inputmode="decimal"></div><div class="form-group"><label class="form-label" for="infl">Inflation (%)<span class="help-icon tooltip" data-tooltip="Used to show the balance in today&#x27;s dollars."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path></svg></span></label><input type="number" id="infl" value="2.5" min="0" max="15" step="0.1" inputmode="decimal"></div></div>
+          <div class="note">After-tax interest is modeled by reducing the rate by your tax percent. Rates on savings accounts change; this assumes one fixed rate.</div>
+
+          <div class="btn-group">
+            <button type="button" class="btn btn-primary" onclick="calculate()">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"></rect><line x1="8" x2="16" y1="6" y2="6"></line><line x1="16" x2="16" y1="14" y2="18"></line><path d="M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01"></path></svg>
+              Calculate
+            </button>
+            <button type="button" class="btn btn-outline" onclick="clearForm()">Clear</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Results -->
+      <div id="resultsContainer" class="animate-slide-up">
+        <div id="resultsPlaceholder" class="card results-placeholder">
+          <div class="results-placeholder-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          </div>
+          <h3>Enter your savings details</h3>
+          <p>Results will appear here</p>
+        </div>
+
+        <div id="resultsContent" style="display: none;">
+          <div class="results-hero">
+            <div class="result-subtitle" id="resultLabel">Result</div>
+            <div class="result-value" id="resultValueDisplay">–</div>
+            <div class="result-note" id="resultNote"></div>
+          </div>
+          <div id="warnBox" class="note warn" style="display:none;"></div>
+
+          <div class="card u-mt">
+            <div class="card-content u-pt">
+              <div class="u-frame">
+                <table class="breakdown-table">
+                  <thead>
+                    <tr><th>Item</th><th>Value</th></tr>
+                  </thead>
+                  <tbody id="breakdownTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="card u-mt">
+            <div class="card-header">
+              <div class="card-title u-fs1">Deposits vs. Interest</div>
+            </div>
+            <div class="card-content">
+              <div class="chart-container">
+                <canvas id="mainChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Description Content -->
+    <div class="calc-description">
+      <p class="byline"><!--seo:byline-->Maintained by the Mx Calculator editorial team · Last updated <time datetime="2026-11-27">November 27, 2026</time></p>
+      <h2>About the Savings Calculator</h2>
+      <p>This savings calculator shows how much your money can grow in a savings account, high-yield savings account (HYSA), money market account or CD when you add a starting deposit and <strong>regular monthly deposits</strong>. It reports your final balance, the interest earned, the effective yield (APY), the effect of taxes, and the balance in <strong>today's dollars</strong> after inflation. Use it to set a savings goal, compare accounts or see how much a small monthly deposit adds up to.</p>
+
+      <h2>Savings Account Formula</h2>
+      <p><code>Monthly rate = (1 + r ÷ n)^(n ÷ 12) − 1</code><br><code>Balance = previous balance × (1 + monthly rate) + monthly deposit</code></p>
+      <p>Here r is the annual rate as a decimal and n the compounding periods per year. The calculator repeats the monthly step for every month. With no deposits it reduces to the standard compound interest formula, <code>A = P × (1 + r ÷ n)^(n × t)</code>.</p>
+      <p><code>APY = (1 + r ÷ n)^n − 1</code> is the effective yearly return after compounding.</p>
+      <div class="example">
+        <p><strong>Example:</strong> You start with $5,000 and add $200 a month for 10 years in an account paying 4.5 percent compounded daily.</p>
+        <p>You deposit $29,000 in total ($5,000 + 120 × $200). The final balance is about <strong>$38,094</strong>, so you earn about <strong>$9,094 in interest</strong>. The starting $5,000 alone, with no deposits, would grow to about $7,841.</p>
+      </div>
+      <div class="example">
+        <p><strong>Example (taxes):</strong> The same savings plan taxed at 22 percent on interest ends at about <strong>$35,811</strong>, with $6,811 of after-tax interest.</p>
+      </div>
+
+      <h2>How Much Could a Monthly Deposit Grow To?</h2>
+      <p>Saving $300 a month with no starting balance at 4 percent, compounded daily:</p>
+      <div class="scroll-x"><table class="ref">
+        <thead><tr><th>Years</th><th>Total deposited</th><th>Balance</th><th>Interest earned</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>$3,600</td><td>$3,667</td><td>$67</td></tr>
+          <tr><td>5</td><td>$18,000</td><td>$19,893</td><td>$1,893</td></tr>
+          <tr><td>10</td><td>$36,000</td><td>$44,190</td><td>$8,190</td></tr>
+          <tr><td>20</td><td>$72,000</td><td>$110,112</td><td>$38,112</td></tr>
+        </tbody></table></div>
+      <p>Early on, your deposits do most of the work. After a decade or two, interest starts to contribute a large share of the growth.</p>
+
+      <h2>APR vs. APY</h2>
+      <p>APR is the stated annual rate. APY includes compounding, so it is the better number for comparing accounts. A 4.5 percent rate compounded monthly has an APY of about 4.59 percent. When two accounts quote the same APY, the compounding schedule does not matter.</p>
+
+      <h2>Where to Keep Your Savings</h2>
+      <ul>
+        <li><strong>High-yield savings account:</strong> variable rate, flexible access, FDIC or NCUA insured up to $250,000 per depositor, per institution, per ownership category.</li>
+        <li><strong>Certificate of deposit (CD):</strong> fixed rate for a set term, with a penalty for early withdrawal.</li>
+        <li><strong>Money market account:</strong> savings-style account that may offer check writing or a debit card.</li>
+        <li><strong>Treasury bills and I bonds:</strong> government-backed and exempt from state income tax.</li>
+      </ul>
+      <p>Savings rates move with the Federal Reserve, so check your account's current APY. To see what inflation does to your balance use the <a href="inflation-calculator.html">inflation calculator</a>, and to plan for retirement try the <a href="retirement-calculator.html">retirement calculator</a>.</p>
+
+      <h2>Tips to Reach Your Savings Goal Faster</h2>
+      <ul>
+        <li><strong>Automate deposits</strong> on payday so saving happens before spending.</li>
+        <li><strong>Build an emergency fund first</strong> covering 3 to 6 months of expenses.</li>
+        <li><strong>Move to a higher APY.</strong> A one-point rate difference on $20,000 is about $200 a year.</li>
+        <li><strong>Raise deposits with every raise.</strong> Saving half of each increase barely hurts take-home pay.</li>
+      </ul>
+
+      <p>Sources: <a href="https://www.fdic.gov/deposit-insurance" target="_blank" rel="noopener">FDIC: Deposit insurance</a>, <a href="https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator" target="_blank" rel="noopener">Investor.gov: Savings calculator</a>, <a href="https://www.irs.gov/taxtopics/tc403" target="_blank" rel="noopener">IRS: Topic 403, Interest received</a>.</p>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq"><details class="faq-item"><summary>How is savings account interest calculated?</summary><p>Each period the bank multiplies your balance by the periodic rate and adds the result. With daily compounding, interest is added every day and then earns interest itself.</p></details><details class="faq-item"><summary>How much will $200 a month grow to?</summary><p>At 4.5 percent compounded daily with a $5,000 start, $200 a month grows to about $38,094 after 10 years. Enter your own numbers above for a precise result.</p></details><details class="faq-item"><summary>What is the difference between APR and APY?</summary><p>APR is the stated rate without compounding. APY includes compounding and shows what you actually earn in a year. Use APY to compare accounts.</p></details><details class="faq-item"><summary>Is savings account interest taxable?</summary><p>Yes. Interest is taxed as ordinary income at the federal level and often at the state level. Banks report interest of $10 or more on Form 1099-INT.</p></details><details class="faq-item"><summary>Is my savings account insured?</summary><p>Deposits at FDIC-insured banks and NCUA-insured credit unions are protected up to $250,000 per depositor, per institution, per ownership category.</p></details><details class="faq-item"><summary>Does a higher compounding frequency matter?</summary><p>Only slightly. Daily compounding earns a little more than monthly, but the interest rate and time matter far more.</p></details></div>
+      <h2>Related Calculators</h2>
+      <ul class="related-list"><li><a href="compound-interest-calculator.html">Compound Interest Calculator</a></li><li><a href="interest-calculator.html">Interest Calculator</a></li><li><a href="investment-calculator.html">Investment Calculator</a></li><li><a href="inflation-calculator.html">Inflation Calculator</a></li><li><a href="retirement-calculator.html">Retirement Calculator</a></li><li><a href="simple-interest-calculator.html">Simple Interest Calculator</a></li><li><a href="../topics/loans-and-investing-calculators.html">Loan & Investing Calculators</a></li></ul>
+      <p class="disclaimer">Results are estimates based on the figures you enter and are for general information only. This is not financial, tax or legal advice. Rates, fees and rules vary by institution.</p>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>Savings Calculator | Financial Planning Tool</p>
+      <p><a class="footer-home" href="../index.html">&larr; All calculators</a></p>
+      <p class="footer-legal">Estimates for general information only, not professional advice. <a href="../privacy.html">Privacy</a> &middot; <a href="../terms.html">Terms</a> &middot; <a href="../about.html">About</a> &middot; <a href="../contact.html">Contact</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,5 +1,14 @@
 # Curated "Related Calculators" per page (topically close first, 6 links each).
 RELATED = {
+ 'percent-off-calculator': ["discount-calculator", "percent-calculator", "percent-change-calculator", "sales-tax-calculator", "fraction-calculator", "scientific-calculator"],
+ 'student-loan-calculator': ["loan-calculator", "amortization-calculator", "debt-payoff-calculator", "interest-calculator", "payment-calculator", "student-loan-forgiveness-calculator"],
+ 'debt-payoff-calculator': ["credit-card-payoff-calculator", "loan-calculator", "interest-calculator", "payment-calculator", "student-loan-calculator", "net-worth-calculator"],
+ 'down-payment-calculator': ["mortgage-calculator", "pmi-calculator", "closing-cost-calculator", "amortization-calculator", "property-tax-calculator", "savings-calculator"],
+ 'discount-calculator': ["percent-calculator", "percent-change-calculator", "sales-tax-calculator", "percent-off-calculator", "fraction-calculator", "finance-calculator"],
+ 'credit-card-payoff-calculator': ["debt-payoff-calculator", "loan-calculator", "interest-calculator", "payment-calculator", "interest-rate-calculator", "student-loan-calculator"],
+ 'savings-calculator': ["compound-interest-calculator", "interest-calculator", "investment-calculator", "inflation-calculator", "retirement-calculator", "simple-interest-calculator"],
+ '401k-calculator': ["retirement-calculator", "compound-interest-calculator", "investment-calculator", "salary-calculator", "inflation-calculator", "tax-calculator"],
+ 'simple-interest-calculator': ["compound-interest-calculator", "interest-calculator", "loan-calculator", "interest-rate-calculator", "investment-calculator", "finance-calculator"],
  'random-name-picker': ["random-number-generator", "coin-flip", "word-counter", "countdown-calculator", "percent-calculator", "age-calculator"],
  'sports-betting-odds-calculator': ["coin-flip", "percent-calculator", "tax-calculator", "lottery-tax-calculator", "random-number-generator", "percent-change-calculator"],
  'solar-panel-savings-calculator': ["loan-calculator", "compound-interest-calculator", "investment-calculator", "tax-calculator", "mortgage-calculator", "inflation-calculator"],
