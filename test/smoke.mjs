@@ -120,6 +120,13 @@ ok('bfcache view creates a row', sqlite.prepare('SELECT COUNT(*) n FROM pageview
 await beacon({ t: 'v', id: newId, path: '/' }, { cookie: jar });
 ok('same bfcache id never double counts', sqlite.prepare('SELECT COUNT(*) n FROM pageviews WHERE id = ?').get(newId).n === 1);
 ok('www host 301s to apex (sitemap/admin paths)', (await worker.fetch(new Request('https://www.mxcalculator.test/sitemap.xml'), env, ctx)).status === 301);
+const wwwWorker = (await import('../redirect-worker/src/index.js')).default;
+r = await wwwWorker.fetch(new Request('https://www.mxcalculator.test/calculators/bmi-calculator.html?x=1&y=2'));
+ok('redirect worker: www page 301s to the same path and query on the apex', r.status === 301 && r.headers.get('location') === 'https://mxcalculator.test/calculators/bmi-calculator.html?x=1&y=2');
+r = await wwwWorker.fetch(new Request('http://www.mxcalculator.test/'));
+ok('redirect worker: http www root goes to https apex in one step', r.status === 301 && r.headers.get('location') === 'https://mxcalculator.test/');
+r = await wwwWorker.fetch(new Request('https://www.mxcalculator.test/admin', { method: 'POST', body: 'x' }));
+ok('redirect worker: non-GET uses 308', r.status === 308);
 
 console.log('Admin sign-in');
 r = await call('/admin');

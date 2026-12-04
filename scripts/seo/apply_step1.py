@@ -10,7 +10,7 @@ UPDATED_ISO, UPDATED_HUMAN = '2026-11-22', 'November 22, 2026'
 
 def full_title(slug):
     phrase = META[slug][0]
-    return phrase if len(phrase) + len(BRAND) > 62 else phrase + BRAND
+    return phrase if len(phrase) + len(BRAND) > 60 else phrase + BRAND
 
 def esc_attr(s):
     return html.escape(s, quote=True).replace('&#x27;', '&#x27;')

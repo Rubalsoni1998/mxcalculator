@@ -19,9 +19,11 @@ run_worker_first = [
 ]
 
 # Custom domain (domain must be on Cloudflare). Uncomment, or add it in the dashboard under Workers > Settings > Domains.
+# Attach ONLY the apex here. www.mxcalculator.com is owned by the small redirect Worker in redirect-worker/ (npm run deploy:www),
+# which sends every www URL to the apex with one 301. Attaching www to this Worker would serve the whole site on www without a redirect,
+# because static pages are answered straight from the edge and never reach src/worker.js.
 # routes = [
-#   { pattern = "mxcalculator.com", custom_domain = true },
-#   { pattern = "www.mxcalculator.com", custom_domain = true }
+#   { pattern = "mxcalculator.com", custom_domain = true }
 # ]
 
 [vars]

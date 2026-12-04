@@ -100,8 +100,17 @@ the whole page of a switched-off calculator). Consequences: visitors with JavaSc
 and a switched-off calculator can be visible for a split second before it is hidden. To remove one for good,
 delete its HTML file and redeploy.
 
-**One-time Cloudflare setup:** pages no longer pass through the Worker, so create a Redirect Rule
-(Rules > Redirect Rules) from `www.mxcalculator.com/*` to `https://mxcalculator.com/${1}` (301, keep query string).
+**One-time Cloudflare setup (www to apex):** pages are answered straight from the edge and never reach the Worker, so the main
+Worker cannot redirect `www.mxcalculator.com/*` by itself. Do one of these, not both:
+1. **Redirect Worker (in this repo):** attach only `mxcalculator.com` to the main Worker, remove any `www` custom domain or DNS record
+   from it, then run `npm run deploy:www`. `redirect-worker/` sends every www URL to the apex with one 301 and keeps the path and query string.
+2. **Redirect Rule (dashboard, no code):** Rules > Redirect Rules > Create rule, "When incoming requests match" a custom filter
+   `Hostname equals www.mxcalculator.com`, then Dynamic redirect with expression `concat("https://mxcalculator.com", http.request.uri.path)`,
+   status 301, "Preserve query string" on. The `www` DNS record must exist and be proxied (orange cloud).
+
+Check it with `curl -sI https://www.mxcalculator.com/calculators/bmi-calculator.html` : expect one `301` and
+`location: https://mxcalculator.com/calculators/bmi-calculator.html`, then `200` on that address with no further redirect.
+Also turn on SSL/TLS > Edge Certificates > Always Use HTTPS so `http://` goes to `https://` in one step as well.
 
 ## Currency preference
 Calculators have no currency dropdown. Visitors pick a currency once in the home-page header; it is saved in the browser

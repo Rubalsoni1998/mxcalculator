@@ -1,0 +1,14 @@
+# Redirects www.mxcalculator.com/* to https://mxcalculator.com/* (301, path and query kept).
+# Deploy once with:  npm run deploy:www      (or: npx wrangler deploy -c redirect-worker/wrangler.toml)
+#
+# The main Worker (../wrangler.toml) must own ONLY the apex domain. Do not attach www to the main Worker, and delete any
+# www Custom Domain or www DNS record that points at it first, otherwise Cloudflare will refuse to attach www here.
+# Custom Domains create the DNS record and certificate for you; the domain must be on Cloudflare.
+name = "mxcalculator-www-redirect"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = false
+
+routes = [
+  { pattern = "www.mxcalculator.com", custom_domain = true }
+]

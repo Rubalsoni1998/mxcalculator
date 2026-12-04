@@ -183,8 +183,8 @@ async function handle(request, env, ctx) {
 
   if (request.method !== 'GET' && request.method !== 'HEAD') return respond('Method not allowed', 405, TEXT, { Allow: 'GET, HEAD' });
 
-  // www -> apex for the few paths that reach the Worker (page redirects live in public/_redirects; for the pages themselves add the
-  // www redirect rule in the Cloudflare dashboard, see README)
+  // www -> apex for the few paths that reach this Worker (page redirects live in public/_redirects). The www host as a whole is
+  // handled by redirect-worker/ (or an equivalent Cloudflare Redirect Rule), see README
   if (url.hostname.startsWith('www.')) { url.hostname = url.hostname.slice(4); return redirect(url.toString()); }
 
   // Home page: with html_handling = "none" the assets store does not serve index.html for "/".

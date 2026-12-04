@@ -8,6 +8,7 @@
     "build": "node scripts/get-chartjs.mjs && node scripts/minify.mjs && node scripts/build.js && node scripts/build-dist.mjs",
     "dev": "npm run build && wrangler dev",
     "deploy": "npm run build && wrangler deploy",
+    "deploy:www": "wrangler deploy -c redirect-worker/wrangler.toml",
     "db:migrate": "wrangler d1 migrations apply mx-calculator --remote",
     "db:migrate:local": "wrangler d1 migrations apply mx-calculator --local",
     "test": "npm run build && node test/smoke.mjs"

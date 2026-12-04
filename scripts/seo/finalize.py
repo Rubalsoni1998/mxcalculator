@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Step 4 wiring: home page sections, hub/state links on calculators, sitemap. Idempotent."""
-import os, re, glob, sys, json
+import re, os, re, glob, sys, json
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', 'public'))
 import importlib.util
@@ -72,12 +72,15 @@ if 'id="guides"' not in h:
     print('home page updated')
 # 3) sitemap
 urls = [('', '2026-11-23')]
-urls += [(f'calculators/{os.path.basename(f)}', '2026-11-22') for f in sorted(glob.glob(f'{ROOT}/calculators/*.html'))]
+def _mod(path, default):
+    m = re.search(r'"dateModified":"(\d{4}-\d{2}-\d{2})"', open(path, encoding='utf8').read())
+    return m.group(1) if m else default
+urls += [(f'calculators/{os.path.basename(f)}', _mod(f, '2026-11-22')) for f in sorted(glob.glob(f'{ROOT}/calculators/*.html'))]
 urls += [('about.html', '2026-11-29'), ('contact.html', '2026-11-29'), ('privacy.html', '2026-11-29'), ('terms.html', '2026-11-18')]
 urls += [(f'topics/{os.path.basename(f)}', '2026-11-23') for f in sorted(glob.glob(f'{ROOT}/topics/*.html'))]
 hubs = ['states/sales-tax-by-state.html', 'states/property-tax-by-state.html']
 urls += [(u, '2026-11-23') for u in hubs]
-urls += [(f'states/{os.path.basename(f)}', '2026-11-23') for f in sorted(glob.glob(f'{ROOT}/states/*.html')) if f'states/{os.path.basename(f)}' not in hubs]
+urls += [(f'states/{os.path.basename(f)}', '2026-12-04') for f in sorted(glob.glob(f'{ROOT}/states/*.html')) if f'states/{os.path.basename(f)}' not in hubs]
 xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>https://mxcalculator.com/{u}</loc><lastmod>{d}</lastmod></url>\n' for u, d in urls) + '</urlset>\n'
 open(f'{ROOT}/sitemap.xml', 'w', encoding='utf8').write(xml)
 print('sitemap urls:', len(urls))

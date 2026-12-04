@@ -3,11 +3,15 @@
 import os, re, json, html, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from meta import META
+from state_facts_sales import SALES_FACTS
+from state_facts_property import PROP_FACTS
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', 'public'))
 SITE = 'https://mxcalculator.com'
 TODAY_ISO, TODAY_HUMAN = '2026-11-23', 'November 23, 2026'
+# state pages were rewritten with state-specific content on this date (hubs and topic hubs keep the date above)
+STATE_ISO, STATE_HUMAN = '2026-12-04', 'December 4, 2026'
 os.makedirs(f'{ROOT}/states', exist_ok=True)
 os.makedirs(f'{ROOT}/topics', exist_ok=True)
 esc = html.escape
@@ -122,6 +126,7 @@ def head(title, desc, url_path, depth, jsonld, extra_css='states.css', extra_js=
     return f'''<!DOCTYPE html>
 <html lang="en-US">
 <head>
+  <meta name="google-adsense-account" content="ca-pub-7197546530882267">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-YP02WGF13D"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -196,17 +201,29 @@ def footer_html(up, label):
 '''
 
 BYLINE = f'<p class="byline">Maintained by the Mx Calculator editorial team · Last updated <time datetime="{TODAY_ISO}">{TODAY_HUMAN}</time></p>'
+BYLINE_STATE = f'<p class="byline">Maintained by the Mx Calculator editorial team · Last updated <time datetime="{STATE_ISO}">{STATE_HUMAN}</time></p>'
+
+def pick(n, variants, salt=0):
+    """Deterministic heading variety so state pages do not all share identical H2 text."""
+    return variants[(sum(ord(c) for c in n) * 7 + salt) % len(variants)].format(n=esc(n))
+
+def names_join(lst):
+    lst = list(lst)
+    return lst[0] if len(lst) == 1 else ', '.join(lst[:-1]) + ' and ' + lst[-1]
+
+def bullets(items):
+    return '<ul>' + ''.join(f'<li>{esc(x)}</li>' for x in items) + '</ul>'
 
 def faq_block(faqs):
     return '<h2>Frequently Asked Questions</h2>\n      <div class="faq">' + ''.join(
         f'<details class="faq-item"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in faqs) + '</div>'
 
-def jsonld(name, desc, path, crumbs, faqs, app=True):
+def jsonld(name, desc, path, crumbs, faqs, app=True, modified=None):
     g = []
     if app:
         # WebPage, not WebApplication: Google requires aggregateRating/review on app types and the site has no genuine ratings.
         g.append({"@type": "WebPage", "name": name, "description": desc, "url": f"{SITE}/{path}", "inLanguage": "en-US",
-                  "dateModified": TODAY_ISO, "isPartOf": {"@type": "WebSite", "name": "Mx Calculator", "url": SITE + "/"},
+                  "dateModified": modified or TODAY_ISO, "isPartOf": {"@type": "WebSite", "name": "Mx Calculator", "url": SITE + "/"},
                   "publisher": {"@type": "Organization", "name": "Mx Calculator", "url": SITE + "/"}})
     g.append({"@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "name": n, "item": f"{SITE}/{p}"} for i, (n, p) in enumerate(crumbs)]})
@@ -215,7 +232,7 @@ def jsonld(name, desc, path, crumbs, faqs, app=True):
     return {"@context": "https://schema.org", "@graph": g}
 
 def title_for(phrase):
-    return phrase if len(phrase) + 16 > 62 else phrase + ' | Mx Calculator'
+    return phrase if len(phrase) + 16 > 60 else phrase + ' | Mx Calculator'
 
 def neighbor_links(names, kind):
     return ' '.join(f'<a href="{slug(n)}-{kind}-calculator.html">{esc(n)}</a>' for n in names)
@@ -228,12 +245,12 @@ def sales_page(n):
     rel = 'above' if diff > 0.005 else 'below' if diff < -0.005 else 'equal to'
     notax = (s == 0 and l == 0)
     if notax:
-        local_p = (f'{n} has no statewide sales tax, and Tax Foundation reports no local general sales tax either, so most purchases carry no general sales tax. '
-                   'Other taxes can still apply to specific items such as lodging, meals or vehicles, and some localities add special taxes, so check with the state revenue department for your situation.')
+        local_p = (f'Tax Foundation reports no local general sales tax in {n}, so the checkout price on most goods does not change from town to town. '
+                   f'Specific items such as lodging, meals or vehicles can still be taxed, so confirm with the {SALES_FACTS[n]["agency"]}.')
     elif s == 0:
         local_p = (f'{n} has no statewide sales tax, but cities and boroughs can levy their own. Tax Foundation puts the average local rate at {pct(l)}, so the rate you pay depends entirely on where you buy.')
     elif l == 0:
-        local_p = (f'Tax Foundation reports no local general sales tax in {n}, so the {pct(s)} state rate is the general rate everywhere in the state. Some items, such as meals, lodging or vehicles, can be taxed differently.')
+        local_p = (f'Tax Foundation reports no local general sales tax in {n}, so the {pct(s)} state rate is the general rate everywhere in the state. The {SALES_FACTS[n]["agency"]} sets the rules for items taxed differently, such as meals, lodging or vehicles.')
     elif l < 0:
         local_p = (f'The state rate in {n} is {pct(s)}. The negative average local figure reflects Urban Enterprise Zones in some cities, where sellers collect half the statewide rate. Most purchases are taxed at the state rate.')
     else:
@@ -241,12 +258,21 @@ def sales_page(n):
     amounts = [10, 100, 500, 1000, 5000, 25000]
     rows = ''.join(f'<tr><td>{usd(a)}</td><td>{usd2(a*s/100)}</td><td>{usd2(a*c/100)}</td><td>{usd2(a*(1+c/100))}</td></tr>' for a in amounts)
     nb = neighbors(n, SALES, 'combined')
+    nb_avg_c = sum(SALES[x]['combined'] for x in nb) / len(nb)
+    if notax:
+        rows = ''.join(f'<tr><td>{usd(a)}</td><td>{usd2(0)}</td><td>{usd2(a*nb_avg_c/100)}</td><td>{usd2(a*(1+nb_avg_c/100))}</td></tr>' for a in amounts)
     nbl = 'Neighboring states' if n in ADJ else 'Closest states by combined rate'
+    howtbl = (f'<table><thead><tr><th>Purchase</th><th>Tax in {esc(n)}</th><th>Tax at {pct(nb_avg_c)} (avg. of {esc(names_join(nb))})</th><th>Total at that rate</th></tr></thead><tbody>{rows}</tbody></table>' if notax else
+              f'<table><thead><tr><th>Purchase</th><th>At state rate ({pct(s)})</th><th>Tax at avg. combined ({pct(c)})</th><th>Total at avg. combined</th></tr></thead><tbody>{rows}</tbody></table>')
+    nbtxt = 'its neighbors' if n in ADJ else 'states with similar rates'
     nbrows = ''.join(f'<tr><td><a href="{slug(x)}-sales-tax-calculator.html">{esc(x)}</a></td><td>{pct(SALES[x]["state"])}</td><td>{pct(SALES[x]["local"])}</td><td>{pct(SALES[x]["combined"])}</td></tr>' for x in nb)
-    phrase = f'{n} Sales Tax Calculator (2026 Rates)'
+    explainer = (s == 0)
+    phrase = f'Does {n} Have Sales Tax? Rates & Calculator (2026)' if explainer else f'{n} Sales Tax Calculator (2026 Rates)'
     title = title_for(phrase)
     if s == 0 and l == 0:
         desc = f'{n} has no state or general local sales tax. See neighboring state rates, what that means at checkout, and use the calculator with any rate.'
+    elif s == 0:
+        desc = f'{n} has no state sales tax, but local governments can charge one (average local rate {pct(l)}). See how rates compare and calculate tax for your town.'
     else:
         desc = f'{n} state sales tax is {pct(s)} and the average combined rate with local tax is {pct(c)}. Calculate tax on any purchase with 2026 rates.'
     if len(desc) > 160: desc = desc[:157].rsplit(' ', 1)[0] + '…'
@@ -256,6 +282,11 @@ def sales_page(n):
         (f'How much is sales tax on $1,000 in {n}?', (f'At the state rate of {pct(s)}, sales tax on $1,000 is {usd2(1000*s/100)}. At the average combined rate of {pct(c)}, it is {usd2(1000*c/100)}. Your actual amount depends on your local rate.' if not notax else f'There is no general sales tax on a $1,000 purchase in {n}, though specific items can be taxed.')),
         (f'Is the sales tax in {n} higher than the national average?', f'The average combined rate in {n} is {pct(c)}, which is {rel if rel == "equal to" else f"{abs(diff):.2f} points {rel}"} the {NATIONAL_AVG}% national average used by Tax Foundation.'),
     ]
+    F = SALES_FACTS[n]
+    faqs.append((f'What is different about sales tax in {n}?', F['notes'][0]))
+    faqs.append((f'Who collects sales tax in {n}?', f'Sales tax in {n} is administered by the {F["agency"]}. Its website is the place to confirm current rates, exemptions and filing rules.'))
+    facts_html = f'<h2>{pick(n, ["What sets {n} apart", "Sales tax rules to know in {n}", "How {n} handles sales tax", "Key sales tax rules in {n}", "Good to know about sales tax in {n}"], 3)}</h2>\n      <p>{esc(F["lead"])}</p>\n      {bullets(F["notes"])}'
+    check_html = f'<h2>{pick(n, ["Check your {n} rate before you buy", "Confirming the rate you will pay in {n}", "Before you rely on the {n} number", "Finding your exact rate in {n}"], 5)}</h2>'
     body = f'''  <main class="container">
     <div class="card animate-slide-up st-card">
       <div class="card-header"><div class="card-title">Sales Tax Calculator for {esc(n)}</div></div>
@@ -291,8 +322,8 @@ def sales_page(n):
     </div>
 
     <div class="calc-description seo-content">
-      {BYLINE}
-      <h2>{esc(n)} sales tax rates at a glance</h2>
+      {BYLINE_STATE}
+      <h2>{pick(n, ['{n} sales tax rates at a glance', 'Sales tax rates in {n}: state, local and combined', "{n}'s 2026 sales tax rates", 'What the 2026 sales tax rate is in {n}', '{n} sales tax rate breakdown'], 0)}</h2>
       <table><thead><tr><th>Measure</th><th>{esc(n)}</th></tr></thead><tbody>
         <tr><td>State sales tax rate</td><td>{pct(s)}</td></tr>
         <tr><td>Average local rate</td><td>{pct(l)}</td></tr>
@@ -301,19 +332,19 @@ def sales_page(n):
         <tr><td>National average combined rate</td><td>{NATIONAL_AVG}%</td></tr>
       </tbody></table>
       <p>Rates are from Tax Foundation's midyear 2026 report (rates as of July 1, 2026). The average local rate is weighted by population, so it describes a typical purchase rather than any one city.</p>
-      <h2>Local sales tax in {esc(n)}</h2>
+      <h2>{pick(n, ['Local sales tax in {n}', 'How local taxes work in {n}', 'City and county sales tax in {n}', 'Do local governments add tax in {n}?'], 1)}</h2>
       <p>{local_p}</p>
-      <h2>How much tax will you pay in {esc(n)}?</h2>
-      <table><thead><tr><th>Purchase</th><th>At state rate ({pct(s)})</th><th>Tax at avg. combined ({pct(c)})</th><th>Total at avg. combined</th></tr></thead><tbody>{rows}</tbody></table>
-      <h2>{esc(n)} compared with {'its neighbors' if n in ADJ else 'states with similar rates'}</h2>
+      {facts_html}
+      <h2>{pick(n, ['How much tax will you pay in {n}?', 'Sales tax on common purchases in {n}', 'Examples: tax on {n} purchases of different sizes', 'What a purchase costs after tax in {n}'], 2)}</h2>
+      {howtbl}
+      <h2>{pick(n, ['{n} compared with ' + nbtxt, '{n} versus ' + nbtxt, 'How {n} stacks up against ' + nbtxt, '{n} and ' + nbtxt + ': rates side by side'], 4)}</h2>
       <table><thead><tr><th>{nbl}</th><th>State rate</th><th>Avg. local</th><th>Avg. combined</th></tr></thead><tbody>{nbrows}</tbody></table>
       <p>See every state on the <a href="sales-tax-by-state.html">sales tax by state</a> page.</p>
-      <h2>Before you rely on the number</h2>
+      {check_html}
       <ul>
-        <li>Rates change. Check the state revenue department for the rate at your exact address.</li>
-        <li>Many states exempt or reduce tax on some items, such as groceries, clothing or prescriptions, and the rules differ by state.</li>
+        <li>For the rate at your exact address and the latest exemptions, check with the {esc(F['agency'])}. These figures were last compiled from Tax Foundation's midyear 2026 report.</li>
         <li>Cars have their own rules in many states. Use the <a href="../calculators/car-sales-tax-calculator.html">car sales tax calculator</a> for vehicles.</li>
-        <li>For a purchase in any state, use the general <a href="../calculators/sales-tax-calculator.html">sales tax calculator</a>.</li>
+        <li>For a purchase in any other state, use the general <a href="../calculators/sales-tax-calculator.html">sales tax calculator</a>.</li>
       </ul>
       {faq_block(faqs)}
       <h2>Related pages</h2>
@@ -323,8 +354,8 @@ def sales_page(n):
     </div>
   </main>
 '''
-    page = head(title, desc, path, 1, jsonld(f'{n} Sales Tax Calculator', desc, path, [('Home', ''), ('Sales tax by state', 'states/sales-tax-by-state.html'), (n, path)], faqs), extra_js='state-calc.js')
-    page += header_html(f'{n} Sales Tax Calculator', '2026 state and local rates', 'sales-tax-by-state.html', 'Sales tax by state') + body + footer_html('../', f'{n} Sales Tax Calculator | Tax Tool')
+    page = head(title, desc, path, 1, jsonld(f'Does {n} Have Sales Tax?' if explainer else f'{n} Sales Tax Calculator', desc, path, [('Home', ''), ('Sales tax by state', 'states/sales-tax-by-state.html'), (n, path)], faqs, modified=STATE_ISO), extra_js='state-calc.js')
+    page += header_html(f'Does {n} Have Sales Tax?' if explainer else f'{n} Sales Tax Calculator', 'Rates, rules and a calculator' if explainer else '2026 state and local rates', 'sales-tax-by-state.html', 'Sales tax by state') + body + footer_html('../', f'{n} Sales Tax Calculator | Tax Tool')
     return path, page
 
 # ---------------------------------------------------------------- property tax pages
@@ -352,6 +383,11 @@ def property_page(n):
         (f'Is property tax high in {n}?', f'The {pct(r)} effective rate in {n} is {level} of the 50 states. For comparison, the simple average across states is {pct(avg_rate)}.'),
         (f'How is property tax calculated in {n}?', 'Local governments multiply the assessed value of your property by their tax rates (often expressed in mills, or dollars per $1,000). The effective rate is the tax bill divided by the home\'s market value, which makes states easier to compare.'),
     ]
+    F = PROP_FACTS[n]
+    nbtxt = 'its neighbors' if n in ADJ else 'states with similar rates'
+    faqs[3] = (f'How is property tax calculated in {n}?', F['lead'])
+    faqs.append((f'How can I lower my property tax in {n}?', F['relief']))
+    facts_html = f'<h2>{pick(n, ["How property tax works in {n}", "{n} property tax rules to know", "What shapes your property tax bill in {n}", "Assessments, caps and rates in {n}"], 3)}</h2>\n      <p>{esc(F["lead"])}</p>\n      {bullets(F["notes"])}'
     body = f'''  <main class="container">
     <div class="card animate-slide-up st-card">
       <div class="card-header"><div class="card-title">Property Tax Calculator for {esc(n)}</div></div>
@@ -379,8 +415,8 @@ def property_page(n):
     </div>
 
     <div class="calc-description seo-content">
-      {BYLINE}
-      <h2>{esc(n)} property tax at a glance</h2>
+      {BYLINE_STATE}
+      <h2>{pick(n, ['{n} property tax at a glance', 'Property tax in {n}: rates and typical bills', "{n}'s effective property tax rate", 'Typical property tax in {n}', '{n} property tax numbers'], 0)}</h2>
       <table><thead><tr><th>Measure</th><th>{esc(n)}</th></tr></thead><tbody>
         <tr><td>Average effective property tax rate</td><td>{pct(r)}</td></tr>
         <tr><td>Rank among 50 states (1 = highest)</td><td>{rk}</td></tr>
@@ -389,17 +425,18 @@ def property_page(n):
         <tr><td>Simple average across the 50 states</td><td>{pct(avg_rate)}</td></tr>
       </tbody></table>
       <p>The effective rate is property tax paid divided by home value, so it already reflects assessment practices and exemptions in {esc(n)}. Your own rate depends on your county, city and school district.</p>
-      <h2>Property tax on common home values in {esc(n)}</h2>
+      <h2>{pick(n, ['Property tax on common home values in {n}', 'What {n} homes of different values pay', 'Annual tax by home value in {n}', 'Estimated property tax on {n} homes'], 1)}</h2>
       <table><thead><tr><th>Home value</th><th>Annual tax at {pct(r)}</th><th>Monthly</th></tr></thead><tbody>{rows}</tbody></table>
       {special}
-      <h2>{esc(n)} compared with {'its neighbors' if n in ADJ else 'states with similar rates'}</h2>
+      {facts_html}
+      <h2>{pick(n, ['{n} compared with ' + nbtxt, '{n} versus ' + nbtxt, 'How {n} stacks up against ' + nbtxt, '{n} and ' + nbtxt + ': rates side by side'], 4)}</h2>
       <table><thead><tr><th>State</th><th>Effective rate</th><th>Median home value</th><th>Tax on median home</th></tr></thead><tbody>{nbrows}</tbody></table>
       <p>See all states on the <a href="property-tax-by-state.html">property tax by state</a> page.</p>
-      <h2>Getting a more exact estimate</h2>
+      <h2>{pick(n, ['Finding your exact bill in {n}', 'How to get a precise {n} estimate', 'Pinning down your {n} property tax', 'Next steps for an accurate {n} estimate'], 2)}</h2>
       <ul>
-        <li>Look up your property's assessed value and local levy on your county assessor's website.</li>
-        <li>Subtract any exemption (for example a homestead exemption) in the calculator above; eligibility rules differ by state and county.</li>
-        <li>Remember that a recent sale or a reassessment can raise your bill. New buyers often pay more than the state average suggests.</li>
+        <li>Look up your property's assessed value and local levy on your {esc(F['who'])}.</li>
+        <li>{esc(F['relief'])} Subtract any exemption you qualify for in the calculator above.</li>
+        <li>A recent sale or a reassessment can raise your bill, so new buyers can pay more than the {esc(n)} average suggests.</li>
         <li>Include property tax in your monthly budget with the <a href="../calculators/mortgage-calculator.html">mortgage calculator</a>.</li>
       </ul>
       {faq_block(faqs)}
@@ -410,7 +447,7 @@ def property_page(n):
     </div>
   </main>
 '''
-    page = head(title, desc, path, 1, jsonld(f'{n} Property Tax Calculator', desc, path, [('Home', ''), ('Property tax by state', 'states/property-tax-by-state.html'), (n, path)], faqs), extra_js='state-calc.js')
+    page = head(title, desc, path, 1, jsonld(f'{n} Property Tax Calculator', desc, path, [('Home', ''), ('Property tax by state', 'states/property-tax-by-state.html'), (n, path)], faqs, modified=STATE_ISO), extra_js='state-calc.js')
     page += header_html(f'{n} Property Tax Calculator', 'Effective rates by state', 'property-tax-by-state.html', 'Property tax by state') + body + footer_html('../', f'{n} Property Tax Calculator | Tax Tool')
     return path, page
 
@@ -493,7 +530,7 @@ TOPICS = {
    tips=['Your marginal rate applies only to the income in the top bracket, not to all of it.', 'Credits reduce tax dollar for dollar, so they are usually worth more than deductions of the same size.', 'These are estimates. Use IRS guidance or a tax professional for filing decisions.'],
    extra=[('Sales tax by state', '../states/sales-tax-by-state.html'), ('Property tax by state', '../states/property-tax-by-state.html')]),
  'loans-and-investing-calculators': dict(
-   title='Loan & Investment Calculators: Payments, Interest, Retirement', h1='Loan & Investing Calculators', sub='Borrow smarter and plan how money grows',
+   title='Loan & Investment Calculators: Payments & Retirement', h1='Loan & Investing Calculators', sub='Borrow smarter and plan how money grows',
    desc='Free loan and investment calculators: monthly payment, amortization, auto loan, compound interest, investment growth, dividends, retirement and inflation.',
    intro='Whether you are comparing loan offers or planning for retirement, the same ideas apply: interest, time and regular payments. These calculators show how those inputs change the result.',
    groups=[('Loans and payments', ['loan-calculator', 'credit-card-payoff-calculator', 'debt-payoff-calculator', 'student-loan-calculator', 'payment-calculator', 'amortization-calculator', 'auto-loan-calculator', 'car-affordability-calculator', 'interest-rate-calculator', 'student-loan-forgiveness-calculator']), ('Saving and investing', ['compound-interest-calculator', 'savings-calculator', 'investment-calculator', 'dividend-calculator', 'stock-profit-calculator', 'crypto-profit-calculator', 'retirement-calculator', '401k-calculator', 'net-worth-calculator']), ('Interest and inflation', ['interest-calculator', 'simple-interest-calculator', 'inflation-calculator', 'finance-calculator']), ('Income', ['salary-calculator', 'child-support-calculator'])],

@@ -19,6 +19,8 @@ pct = lambda x, d=2: f'{x:.{d}f}%'
 usd = lambda x: f'${x:,.0f}'
 usd2 = lambda x: f'${x:,.2f}'
 START, END = '<!--mx-compare-->', '<!--/mx-compare-->'
+def pick(n, variants, salt=0):
+    return variants[(sum(ord(c) for c in n) * 7 + salt) % len(variants)].format(n=esc(n))
 
 def names(lst):
     lst = list(lst)
@@ -30,7 +32,7 @@ def sales_section(n):
     nb_avg = sum(nbc) / len(nbc)
     hi = max(nb, key=lambda x: SALES[x]['combined']); lo = min(nb, key=lambda x: SALES[x]['combined'])
     where = 'among the highest-taxed states' if rk <= 10 else 'on the higher side' if rk <= 20 else 'near the middle' if rk <= 30 else 'on the lower side' if rk <= 40 else 'among the lowest-taxed states'
-    out = [f'<h2>What the numbers mean in {esc(n)}</h2>']
+    out = [f'<h2>{pick(n, ["What the numbers mean in {n}", "Putting the {n} numbers in context", "What this means for a {n} household", "Reading the {n} figures"], 6)}</h2>']
     if c == 0:
         out.append(f'<p>{esc(n)} has no general sales tax at the state or local level, so a $1,000 purchase costs $1,000 at the register. '
                    f'Among its comparison states the combined average rate is {pct(nb_avg)}, so on $30,000 of yearly taxable spending a typical neighbour would pay about {usd(30000*nb_avg/100)} in sales tax. '
@@ -50,7 +52,9 @@ def sales_section(n):
         elif s == 0:
             out.append(f'<p>All of the tax in {esc(n)} comes from local governments (average {pct(l)}), so two stores in different towns can charge different rates. Enter your local rate in the calculator for an exact figure.</p>')
         elif l == 0:
-            out.append(f'<p>The {pct(s)} state rate applies statewide with no general local add-on, so the amount at checkout is the same in every city. That makes budgeting simpler than in states with local rates.</p>')
+            with_local = [x for x in nb if SALES[x]['local'] > 0]
+            out.append(f'<p>The {pct(s)} state rate applies statewide with no general local add-on, so the amount at checkout is the same in every city. '
+                       f'{len(with_local)} of the {len(nb)} comparison states ({esc(names(nb))}) add local tax on top of their state rate, which makes budgeting in {esc(n)} simpler than there.</p>')
     gap_hi, gap_lo = abs(SALES[hi]['combined'] - c), abs(SALES[lo]['combined'] - c)
     if c == 0 and SALES[hi]['combined'] > 0:
         out.append(f'<p>Compared with neighbouring {esc(names(nb))}, the highest combined average is {esc(hi)} at {pct(SALES[hi]["combined"])}, which would add {usd2(1000*SALES[hi]["combined"]/100)} of tax to a $1,000 purchase.</p>')
@@ -73,7 +77,7 @@ def prop_section(n):
     tier = 'among the highest-taxed states' if rk <= 10 else 'above the middle of the ranking' if rk <= 22 else 'below the middle of the ranking' if rk <= 38 else 'among the lowest-taxed states'
     val_cmp = 'above' if v > avg_val * 1.05 else 'below' if v < avg_val * 0.95 else 'close to'
     rate_cmp = 'above' if r > avg_rate + 0.005 else 'below' if r < avg_rate - 0.005 else 'close to'
-    out = [f'<h2>What the numbers mean in {esc(n)}</h2>']
+    out = [f'<h2>{pick(n, ["What the numbers mean in {n}", "Putting the {n} numbers in context", "What this means for a {n} homeowner", "Reading the {n} figures"], 8)}</h2>']
     out.append(f'<p>The average effective rate in {esc(n)} is {pct(r)}, which is {rate_cmp} the {pct(avg_rate)} average across all states and ranks {rk} of 50 (1 is highest), {tier}. '
                f'The typical home value used here is {usd(v)}, {val_cmp} the {usd(avg_val)} state average, so the typical annual bill works out to about {usd(med)}, or {usd(med/12)} a month.</p>')
     out.append(f'<p>If you are budgeting a mortgage, add roughly {usd(med/12)} a month to the payment when taxes are paid through escrow. Over 10 years that is about {usd(med*10)}, and over 30 years about {usd(med*30)}, assuming the home value and rate stay exactly as shown. In practice both change, and reassessments after a sale can move the bill sharply.</p>')
